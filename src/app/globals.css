@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+:root {
+  --accent: #c8ff00;
+  --accent-dim: #a8d900;
+  --bg: #070707;
+  --bg-card: #0f0f0f;
+  --bg-card2: #141414;
+  --border: rgba(255,255,255,0.08);
+  --text: #ffffff;
+  --text-muted: rgba(255,255,255,0.4);
+  --text-dim: rgba(255,255,255,0.2);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --accent-text: #000000;
+}
+
+[data-theme="light"] {
+  --accent: #5500cc;
+  --accent-dim: #4400aa;
+  --bg: #f5f5f0;
+  --bg-card: #ffffff;
+  --bg-card2: #f0efe8;
+  --border: rgba(0,0,0,0.08);
+  --text: #0a0a0a;
+  --text-muted: rgba(0,0,0,0.45);
+  --text-dim: rgba(0,0,0,0.25);
+  --accent-text: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  margin: 0; padding: 0;
+  transition: background 0.3s, color 0.3s;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: #000;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+.font-display { font-family: var(--font-display); }
+.font-mono { font-family: var(--font-mono); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse-accent {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200,255,0,0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(200,255,0,0); }
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-up { animation: fadeUp 0.6s ease forwards; }
+.animate-fade-in { animation: fadeIn 0.4s ease forwards; }
+.animate-shake { animation: shake 0.4s ease; }
+.animate-spin { animation: spin 1s linear infinite; }
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+.grain {
+  position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px;
+}
+
+.glow-accent {
+  box-shadow: 0 0 60px rgba(200,255,0,0.08), 0 0 120px rgba(200,255,0,0.04);
+}
+
+[data-theme="light"] .glow-accent {
+  box-shadow: 0 0 60px rgba(85,0,204,0.08), 0 0 120px rgba(85,0,204,0.04);
+}
+
+/* ── Space starfield – dark mode only ─────────────────────────────── */
+:root:not([data-theme="light"]) body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    /* tiny white star dots at random positions using radial-gradient trick */
+    radial-gradient(1px 1px at 10% 15%,  rgba(255,255,255,0.55) 0%, transparent 100%),
+    radial-gradient(1px 1px at 22% 38%,  rgba(255,255,255,0.40) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 8%,   rgba(255,255,255,0.50) 0%, transparent 100%),
+    radial-gradient(1px 1px at 47% 55%,  rgba(255,255,255,0.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 58% 22%,  rgba(255,255,255,0.45) 0%, transparent 100%),
+    radial-gradient(1px 1px at 68% 72%,  rgba(255,255,255,0.38) 0%, transparent 100%),
+    radial-gradient(1px 1px at 78% 12%,  rgba(255,255,255,0.48) 0%, transparent 100%),
+    radial-gradient(1px 1px at 88% 45%,  rgba(255,255,255,0.42) 0%, transparent 100%),
+    radial-gradient(1px 1px at 95% 80%,  rgba(255,255,255,0.36) 0%, transparent 100%),
+    radial-gradient(1px 1px at 5%  90%,  rgba(255,255,255,0.44) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 62%,  rgba(255,255,255,0.32) 0%, transparent 100%),
+    radial-gradient(1px 1px at 28% 82%,  rgba(255,255,255,0.38) 0%, transparent 100%),
+    radial-gradient(1px 1px at 42% 95%,  rgba(255,255,255,0.30) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 40%,  rgba(255,255,255,0.42) 0%, transparent 100%),
+    radial-gradient(1px 1px at 72% 58%,  rgba(255,255,255,0.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 83% 28%,  rgba(255,255,255,0.48) 0%, transparent 100%),
+    radial-gradient(1px 1px at 92% 65%,  rgba(255,255,255,0.33) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 18% 5%,  rgba(200,255,0,0.40) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 63% 88%,  rgba(200,255,0,0.30) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 90% 18%,  rgba(200,255,0,0.35) 0%, transparent 100%),
+    /* slightly larger glow stars */
+    radial-gradient(2px 2px at 33% 48%,  rgba(255,255,255,0.28) 0%, transparent 100%),
+    radial-gradient(2px 2px at 75% 35%,  rgba(255,255,255,0.22) 0%, transparent 100%),
+    radial-gradient(2px 2px at 50% 75%,  rgba(255,255,255,0.25) 0%, transparent 100%);
+}
+
+/* make sure all page content sits above the starfield & space icons */
+main { position: relative; z-index: 1; }
+
+.prose-content p { margin: 1em 0; line-height: 1.75; }
+.prose-content h1,.prose-content h2,.prose-content h3 { 
+  font-family: var(--font-display); margin-top: 1.5em; margin-bottom: 0.5em; color: var(--text);
+}
+.prose-content ul,.prose-content ol { padding-left: 1.5em; margin: 1em 0; }
+.prose-content li { margin: 0.4em 0; }
+.prose-content blockquote { 
+  border-left: 3px solid var(--accent); padding-left: 1em; margin: 1.5em 0;
+  color: var(--text-muted); font-style: italic;
+}
+.prose-content code {
+  background: var(--bg-card); padding: 0.1em 0.4em; border-radius: 4px;
+  font-family: var(--font-mono); font-size: 0.875em;
+}
+.prose-content pre { 
+  background: var(--bg-card); padding: 1.25em; border-radius: 12px; overflow-x: auto;
+  border: 1px solid var(--border);
+}
+.prose-content img { max-width: 100%; border-radius: 12px; margin: 1.5em 0; }
+.prose-content a { color: var(--accent); text-decoration: underline; }
